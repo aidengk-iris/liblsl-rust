@@ -415,7 +415,7 @@ extern "C" {
 extern "C" {
     pub fn lsl_pull_sample_c(
         in_: lsl_inlet,
-        buffer: *mut ::std::os::raw::c_char,
+        buffer: *mut i8,
         buffer_elements: i32,
         timeout: f64,
         ec: *mut i32,
@@ -808,7 +808,7 @@ extern "C" {
 extern "C" {
     pub fn lsl_push_sample_ctp(
         out: lsl_outlet,
-        data: *const ::std::os::raw::c_char,
+        data: *const i8,
         timestamp: f64,
         pushthrough: i32,
     ) -> i32;
