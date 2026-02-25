@@ -47,6 +47,8 @@ fn build_liblsl() {
     if target.contains("linux") {
         println!("cargo:rustc-link-lib=dylib=stdc++");
     } else if target.contains("windows") {
+        println!("cargo:rustc-link-lib=dylib=winmm");
+        println!("cargo:rustc-link-lib=dylib=iphlpapi");
         // TODO: this is a shortcoming in the current cmake file, which should be       
         //       linking in this library (once this is fixed, we should remove this)
         println!("cargo:rustc-link-lib=dylib=bcrypt");
